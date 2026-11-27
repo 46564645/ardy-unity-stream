@@ -1,0 +1,288 @@
+{
+  "comment": "ARKit 52 -> ARKit-native rig identity map. Use this when your character already uses standard ARKit blendshape names (ReadyPlayerMe, most iPhone-capture-ready rigs). group is used for toggles: brow/eye/jaw/mouth",
+  "fps": 30,
+  "jaw": {
+    "shape": "jawOpen",
+    "gain": 1.0,
+    "debias": true,
+    "compensate": [
+      {
+        "channel": "mouthLowerDownLeft",
+        "weight": 0.4
+      },
+      {
+        "channel": "mouthLowerDownRight",
+        "weight": 0.4
+      }
+    ]
+  },
+  "debias": [
+    "mouthShrugUpper",
+    "mouthShrugLower",
+    "mouthClose",
+    "mouthRollLower",
+    "mouthRollUpper"
+  ],
+  "channels": [
+    {
+      "arkit": "browDownLeft",
+      "shape": "browDownLeft",
+      "group": "brow"
+    },
+    {
+      "arkit": "browDownRight",
+      "shape": "browDownRight",
+      "group": "brow"
+    },
+    {
+      "arkit": "browInnerUp",
+      "shape": "browInnerUp",
+      "group": "brow"
+    },
+    {
+      "arkit": "browOuterUpLeft",
+      "shape": "browOuterUpLeft",
+      "group": "brow"
+    },
+    {
+      "arkit": "browOuterUpRight",
+      "shape": "browOuterUpRight",
+      "group": "brow"
+    },
+    {
+      "arkit": "cheekPuff",
+      "shape": "cheekPuff",
+      "group": "mouth"
+    },
+    {
+      "arkit": "cheekSquintLeft",
+      "shape": "cheekSquintLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "cheekSquintRight",
+      "shape": "cheekSquintRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "eyeBlinkLeft",
+      "shape": "eyeBlinkLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeBlinkRight",
+      "shape": "eyeBlinkRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookDownLeft",
+      "shape": "eyeLookDownLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookDownRight",
+      "shape": "eyeLookDownRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookInLeft",
+      "shape": "eyeLookInLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookInRight",
+      "shape": "eyeLookInRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookOutLeft",
+      "shape": "eyeLookOutLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookOutRight",
+      "shape": "eyeLookOutRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookUpLeft",
+      "shape": "eyeLookUpLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeLookUpRight",
+      "shape": "eyeLookUpRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeSquintLeft",
+      "shape": "eyeSquintLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeSquintRight",
+      "shape": "eyeSquintRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeWideLeft",
+      "shape": "eyeWideLeft",
+      "group": "eye"
+    },
+    {
+      "arkit": "eyeWideRight",
+      "shape": "eyeWideRight",
+      "group": "eye"
+    },
+    {
+      "arkit": "jawForward",
+      "shape": "jawForward",
+      "group": "jaw"
+    },
+    {
+      "arkit": "jawLeft",
+      "shape": "jawLeft",
+      "group": "jaw"
+    },
+    {
+      "arkit": "jawOpen",
+      "shape": "jawOpen",
+      "group": "jaw"
+    },
+    {
+      "arkit": "jawRight",
+      "shape": "jawRight",
+      "group": "jaw"
+    },
+    {
+      "arkit": "mouthClose",
+      "shape": "mouthClose",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthDimpleLeft",
+      "shape": "mouthDimpleLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthDimpleRight",
+      "shape": "mouthDimpleRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthFrownLeft",
+      "shape": "mouthFrownLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthFrownRight",
+      "shape": "mouthFrownRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthFunnel",
+      "shape": "mouthFunnel",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthLeft",
+      "shape": "mouthLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthLowerDownLeft",
+      "shape": "mouthLowerDownLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthLowerDownRight",
+      "shape": "mouthLowerDownRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthPressLeft",
+      "shape": "mouthPressLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthPressRight",
+      "shape": "mouthPressRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthPucker",
+      "shape": "mouthPucker",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthRight",
+      "shape": "mouthRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthRollLower",
+      "shape": "mouthRollLower",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthRollUpper",
+      "shape": "mouthRollUpper",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthShrugLower",
+      "shape": "mouthShrugLower",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthShrugUpper",
+      "shape": "mouthShrugUpper",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthSmileLeft",
+      "shape": "mouthSmileLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthSmileRight",
+      "shape": "mouthSmileRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthStretchLeft",
+      "shape": "mouthStretchLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthStretchRight",
+      "shape": "mouthStretchRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthUpperUpLeft",
+      "shape": "mouthUpperUpLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "mouthUpperUpRight",
+      "shape": "mouthUpperUpRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "noseSneerLeft",
+      "shape": "noseSneerLeft",
+      "group": "mouth"
+    },
+    {
+      "arkit": "noseSneerRight",
+      "shape": "noseSneerRight",
+      "group": "mouth"
+    },
+    {
+      "arkit": "tongueOut",
+      "shape": "tongueOut",
+      "group": "mouth"
+    }
+  ]
+}

@@ -72,7 +72,7 @@ Ports at a glance:
 
 ### 2.2 Unity
 
-1. Copy `unity/MotionStreamReceiver.cs` into `Assets/` and the two JSONs
+1. Copy `unity/motion/` into `Assets/` and the two JSONs
    (`soma_rest_pose.json`, `soma_bone_map.json`) into `Assets/StreamingAssets/`.
 2. Add the component to any character with a Humanoid `Animator`. Set the port
    (6008 for A, 6009 for B).

@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "comment": "Emotion to subtle, transient face presets. Variants share a tag; actor fallbacks remain authoritative. Intensity is separate from confidence.",
+  "map": {
+    "happy": {
+      "expr": "expr_smile",
+      "scale": 0.7,
+      "variants": [
+        "expr_smile",
+        "expr_confident"
+      ]
+    },
+    "angry": {
+      "expr": "expr_anger",
+      "scale": 0.56,
+      "fallback": {
+        "b": "expr_hmmm"
+      },
+      "variants": [
+        "expr_anger",
+        "expr_impatient"
+      ]
+    },
+    "sad": {
+      "expr": "expr_sad",
+      "scale": 0.64,
+      "variants": [
+        "expr_sad",
+        "expr_tired"
+      ]
+    },
+    "afraid": {
+      "expr": "expr_fear",
+      "scale": 0.56,
+      "variants": [
+        "expr_fear",
+        "expr_shy"
+      ]
+    },
+    "disgusted": {
+      "expr": "expr_disgust",
+      "scale": 0.48,
+      "fallback": {
+        "b": "expr_hmmm"
+      },
+      "variants": [
+        "expr_disgust",
+        "expr_sneer"
+      ]
+    },
+    "melancholic": {
+      "expr": "expr_tired",
+      "scale": 0.56,
+      "variants": [
+        "expr_tired",
+        "expr_sad",
+        "expr_hmmm"
+      ]
+    },
+    "surprised": {
+      "expr": "expr_surprise",
+      "scale": 0.64,
+      "variants": [
+        "expr_surprise",
+        "expr_hmmm"
+      ]
+    },
+    "calm": {
+      "expr": "expr_smile",
+      "scale": 0.15,
+      "variants": [
+        "expr_smile",
+        "expr_confident"
+      ]
+    }
+  }
+}

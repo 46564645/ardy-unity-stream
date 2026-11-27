@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "avatar": "Genesis8_1Male",
+  "comment": "参数清单。代码只认这份配置，换模型只改这里，不改代码（FR-08 验收）。",
+  "renderer": "Genesis8_1Male.Shape",
+  "root": "Genesis81Male_Prefab 1",
+  "parameters": [
+    {
+      "id": "smile",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.6,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_bs_MouthSmileLeft_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "Genesis8_1Male__facs_bs_MouthSmileRight_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "Genesis8_1Male__facs_bs_CheekSquintLeft_div2",
+          "weight": 0.35
+        },
+        {
+          "morph": "Genesis8_1Male__facs_bs_CheekSquintRight_div2",
+          "weight": 0.35
+        },
+        {
+          "morph": "AU12-Left Lip Corner Puller",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU12-Right Lip Corner Puller",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU06-Left Cheek Raise",
+          "weight": 0.35
+        },
+        {
+          "morph": "AU06-Right Cheek Raise",
+          "weight": 0.35
+        }
+      ]
+    },
+    {
+      "id": "eye_squint",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.6,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_bs_EyeSquintLeft_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "Genesis8_1Male__facs_bs_EyeSquintRight_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "Modifier EyeSquint Left",
+          "weight": 1.0
+        },
+        {
+          "morph": "Modifier EyeSquint Right",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "brow_down",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.5,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_bs_BrowDownLeft_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "Genesis8_1Male__facs_bs_BrowDownRight_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU04-Right Brow Lowerer",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "brow_inner_up",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.5,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_ctrl_BrowInnerUp",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 1.0
+        }
+      ],
+      "comment": "本模型无 facs_bs_BrowInnerUp，用 facs_ctrl_BrowInnerUp 代替"
+    },
+    {
+      "id": "mouth_pucker",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.6,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_bs_MouthPucker_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU18 Lip Puckerer",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "lip_funnel",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.6,
+      "requires": [],
+      "targets": [
+        {
+          "morph": "Genesis8_1Male__facs_bs_MouthFunnel_div2",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU22 Lip Funneler",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "blink_rate",
+      "type": "anim",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "maxDelta": 1.0,
+      "requires": [
+        "blink_morphs"
+      ],
+      "comment": "本模型无 EyeBlink / EyesClosed 可驱动 morph（只有校正型 facs_cbs_*，实测驱动无效）。需改用眼睑骨骼或补 morph。"
+    },
+    {
+      "id": "lip_sync",
+      "type": "anim",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [
+        "jaw_morph"
+      ],
+      "comment": "本模型无 JawOpen 可驱动 morph。需改用 lowerJaw 骨骼旋转。"
+    },
+    {
+      "id": "posture",
+      "type": "bone",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.3,
+      "requires": [],
+      "targets": [
+        {
+          "bone": "chestLower",
+          "axis": "x",
+          "rotation": 4.0
+        },
+        {
+          "bone": "neckLower",
+          "axis": "x",
+          "rotation": -2.0
+        }
+      ]
+    },
+    {
+      "id": "anim_speed",
+      "type": "anim",
+      "range": [
+        0.5,
+        1.5
+      ],
+      "default": 1.0,
+      "maxDelta": 0.5,
+      "requires": [],
+      "animatorParam": "animSpeed"
+    },
+    {
+      "id": "light_temp",
+      "type": "light",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "maxDelta": 0.3,
+      "requires": [],
+      "target": "Directional Light",
+      "colorCool": [
+        0.72,
+        0.82,
+        1.0
+      ],
+      "colorWarm": [
+        1.0,
+        0.86,
+        0.68
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "type": "camera",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.25,
+      "requires": [],
+      "target": "Camera",
+      "yawDegrees": 8.0,
+      "heightMeters": 0.15
+    },
+    {
+      "id": "voice_speed",
+      "type": "tts",
+      "range": [
+        0.7,
+        1.3
+      ],
+      "default": 1.0,
+      "maxDelta": 0.3,
+      "requires": [
+        "tts_ssml"
+      ],
+      "comment": "需改 TTS 基类走 SSML prosody rate。"
+    },
+    {
+      "id": "voice_pitch",
+      "type": "tts",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.3,
+      "requires": [
+        "tts_ssml"
+      ],
+      "comment": "需改 TTS 基类走 SSML prosody pitch。"
+    },
+    {
+      "id": "height",
+      "type": "root_scale",
+      "range": [
+        0.94,
+        1.06
+      ],
+      "default": 1.0,
+      "maxDelta": 0.04,
+      "requires": []
+    },
+    {
+      "id": "skin_tone",
+      "type": "material",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.3,
+      "requires": [],
+      "targets": [
+        {
+          "material": "Body",
+          "property": "_Diffuse"
+        },
+        {
+          "material": "Face",
+          "property": "_Diffuse"
+        },
+        {
+          "material": "Arms",
+          "property": "_Diffuse"
+        },
+        {
+          "material": "Legs",
+          "property": "_Diffuse"
+        },
+        {
+          "material": "Head",
+          "property": "_Diffuse"
+        },
+        {
+          "material": "Ears",
+          "property": "_Diffuse"
+        }
+      ],
+      "colorPale": [
+        1.06,
+        1.0,
+        0.96
+      ],
+      "colorWarm": [
+        0.94,
+        0.88,
+        0.8
+      ]
+    },
+    {
+      "id": "hair_tint",
+      "type": "material",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.4,
+      "requires": [
+        "hair"
+      ],
+      "comment": "模型当前无头发，等头发资产到位后补 targets。"
+    },
+    {
+      "id": "jaw_width",
+      "type": "bone",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.25,
+      "requires": [
+        "face_bones"
+      ],
+      "targets": [
+        {
+          "bone": "lowerJaw",
+          "axis": "scale_x",
+          "factor": 0.08
+        }
+      ],
+      "comment": "无 jaw width morph，用 lowerJaw 骨骼横向缩放近似。"
+    },
+    {
+      "id": "face_width",
+      "type": "bone",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.2,
+      "requires": [
+        "face_bones"
+      ],
+      "targets": [
+        {
+          "bone": "lCheekUpper",
+          "axis": "scale_x",
+          "factor": 0.05
+        },
+        {
+          "bone": "rCheekUpper",
+          "axis": "scale_x",
+          "factor": 0.05
+        }
+      ],
+      "comment": "无 face width morph，用脸颊骨近似，效果未验证。"
+    },
+    {
+      "id": "eye_tilt",
+      "type": "bone",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 0.2,
+      "requires": [
+        "face_bones"
+      ],
+      "targets": [
+        {
+          "bone": "lEyelidOuter",
+          "axis": "z",
+          "rotation": 5.0
+        },
+        {
+          "bone": "rEyelidOuter",
+          "axis": "z",
+          "rotation": -5.0
+        }
+      ],
+      "comment": "用眼睑外角骨近似眼角走向，效果未验证。"
+    },
+    {
+      "id": "expr_smile",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "温和/友善。闭口笑：唇角强上提 + 脸颊抬起。",
+      "targets": [
+        {
+          "morph": "Expression SmileClosed",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU12-Left Lip Corner Puller",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU12-Right Lip Corner Puller",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU06-Left Cheek Raise",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU06-Right Cheek Raise",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "expr_laugh",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "大笑/被逗乐。张口笑，露齿。",
+      "targets": [
+        {
+          "morph": "Expression SmileOpen",
+          "weight": 0.55
+        },
+        {
+          "morph": "AU12-Left Lip Corner Puller",
+          "weight": 0.85
+        },
+        {
+          "morph": "AU12-Right Lip Corner Puller",
+          "weight": 0.85
+        },
+        {
+          "morph": "AU06-Left Cheek Raise",
+          "weight": 0.55
+        },
+        {
+          "morph": "AU06-Right Cheek Raise",
+          "weight": 0.55
+        }
+      ]
+    },
+    {
+      "id": "expr_sad",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "低落/失落。眉内侧上抬 + 嘴角强下压 + 下巴收紧。",
+      "targets": [
+        {
+          "morph": "Expression Sad",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU15-Left Lip Corner Depressor",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU15-Right Lip Corner Depressor",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU17-Bottom Chin Raiser",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "expr_anger",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "愤怒。压眉 + 紧抿唇 + 皱鼻。",
+      "targets": [
+        {
+          "morph": "Expression Anger",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU04-Right Brow Lowerer",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU23-Left Lip Tightener",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU23-Right Lip Tightener",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU09-Left Nose Wrinkler",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU09-Right Nose Wrinkler",
+          "weight": 0.5
+        }
+      ],
+      "actors": [
+        "a"
+      ]
+    },
+    {
+      "id": "expr_surprise",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "惊讶。内外眉齐抬 + 眼睁大 + 张口。",
+      "targets": [
+        {
+          "morph": "Expression Surprise",
+          "weight": 0.55
+        },
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU02-Left Outer Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU02-Right Outer Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU05-Left Upper Lid Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU05-Right Upper Lid Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU26 Jaw Drop",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "expr_fear",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "恐惧/强烈不安。眉抬、眼睁大、唇角横向拉开。",
+      "targets": [
+        {
+          "morph": "Expression Fear",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU02-Left Outer Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU02-Right Outer Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU05-Left Upper Lid Raiser",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU05-Right Upper Lid Raiser",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU20-Left Lip Stretcher",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU20-Right Lip Stretcher",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "expr_disgust",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "厌恶。皱鼻 + 上唇上提露齿 + 嘴角下压。",
+      "targets": [
+        {
+          "morph": "Expression Disgust",
+          "weight": 0.55
+        },
+        {
+          "morph": "AU09-Left Nose Wrinkler",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU09-Right Nose Wrinkler",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU10 Upper Lip Raiser",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU15-Left Lip Corner Depressor",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU15-Right Lip Corner Depressor",
+          "weight": 0.7
+        }
+      ],
+      "actors": [
+        "a"
+      ]
+    },
+    {
+      "id": "expr_sneer",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "轻蔑/嗤笑。左侧单边上提为主，故意不对称。",
+      "targets": [
+        {
+          "morph": "Modifier Smirk Left",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU14-Left Dimpler",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU10-Left Upper Lip Raiser",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 0.5
+        }
+      ],
+      "actors": [
+        "a"
+      ]
+    },
+    {
+      "id": "expr_hmmm",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "思忖/审慎。轻压眉 + 抿唇 + 微噘 + 眯眼。",
+      "targets": [
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU04-Right Brow Lowerer",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU23-Left Lip Tightener",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU23-Right Lip Tightener",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU18 Lip Puckerer",
+          "weight": 0.4
+        },
+        {
+          "morph": "AU42 Slit",
+          "weight": 0.35
+        }
+      ]
+    },
+    {
+      "id": "expr_cold",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "冷淡。压眉 + 紧抿 + 眯眼 + 下巴微抬，像在打量。",
+      "targets": [
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU04-Right Brow Lowerer",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU23-Left Lip Tightener",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU23-Right Lip Tightener",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU42 Slit",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU17-Bottom Chin Raiser",
+          "weight": 0.4
+        }
+      ],
+      "actors": [
+        "a"
+      ]
+    },
+    {
+      "id": "expr_shy",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "拘谨。内眉上抬 + 唇角下压 + 唇角横向收，像不敢直视。",
+      "targets": [
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU02-Left Outer Brow Raiser",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU02-Right Outer Brow Raiser",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU15-Left Lip Corner Depressor",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU15-Right Lip Corner Depressor",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU20-Left Lip Stretcher",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU20-Right Lip Stretcher",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "expr_confident",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "自信。唇角上提 + 外眉抬起 + 脸颊微抬，表情松弛。",
+      "targets": [
+        {
+          "morph": "AU12-Left Lip Corner Puller",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU12-Right Lip Corner Puller",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU02-Left Outer Brow Raiser",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU02-Right Outer Brow Raiser",
+          "weight": 0.8
+        },
+        {
+          "morph": "AU06-Left Cheek Raise",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU06-Right Cheek Raise",
+          "weight": 0.5
+        },
+        {
+          "morph": "AU44 Squint",
+          "weight": 0.2
+        }
+      ]
+    },
+    {
+      "id": "expr_impatient",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "不耐烦。重压眉 + 皱鼻 + 嘴角下压 + 抿唇。",
+      "targets": [
+        {
+          "morph": "AU04-Left Brow Lowerer",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU04-Right Brow Lowerer",
+          "weight": 1.0
+        },
+        {
+          "morph": "AU09-Left Nose Wrinkler",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU09-Right Nose Wrinkler",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU15-Left Lip Corner Depressor",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU15-Right Lip Corner Depressor",
+          "weight": 0.9
+        },
+        {
+          "morph": "AU23-Left Lip Tightener",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU23-Right Lip Tightener",
+          "weight": 0.6
+        }
+      ],
+      "actors": [
+        "a"
+      ]
+    },
+    {
+      "id": "expr_tired",
+      "type": "blendshape",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "maxDelta": 1.0,
+      "requires": [],
+      "comment": "疲惫。上眼睑下垂 + 内眉上抬 + 嘴角下压。",
+      "targets": [
+        {
+          "morph": "AU41 Lid Droop",
+          "weight": 0.85
+        },
+        {
+          "morph": "AU43 Eyes Closed",
+          "weight": 0.25
+        },
+        {
+          "morph": "AU01 Inner Brow Raiser",
+          "weight": 0.7
+        },
+        {
+          "morph": "AU15-Left Lip Corner Depressor",
+          "weight": 0.6
+        },
+        {
+          "morph": "AU15-Right Lip Corner Depressor",
+          "weight": 0.6
+        }
+      ]
+    }
+  ]
+}
