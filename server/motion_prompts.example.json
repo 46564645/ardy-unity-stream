@@ -1,0 +1,114 @@
+{
+  "_comment": "IPC octant -> ARDY text prompts. Each persona has a 'prefix' (stable character identity prepended to every encoded text, including free-text T: intents) plus a base line and paraphrase variants: the service pre-encodes every variant at startup and rotates through them on a timer, so a long idle does not lock into one repeating motion while staying in character. Phrasing follows the BONES-SEED annotation style ARDY was trained on ('A person ...').",
+  "octants": {
+    "PA": {
+      "prefix": "A confident, dominant man who carries himself with pride.",
+      "base": "A person stands confidently, chest out, chin raised, dominant bearing.",
+      "variants": [
+        "A person stands tall with squared shoulders, shifting weight slowly, dominant posture.",
+        "A person stands with chest out, looking around confidently, chin slightly raised."
+      ]
+    },
+    "NO": {
+      "prefix": "A lively, outgoing man who loves to talk and gesture.",
+      "base": "A person talks animatedly, gesturing freely while speaking, outgoing energy.",
+      "variants": [
+        "A person speaks with wide open-hand gestures, energetic and expressive.",
+        "A person talks while gesturing with both hands, lively and outgoing."
+      ]
+    },
+    "LM": {
+      "prefix": "A warm, friendly man with a gentle open manner.",
+      "base": "A person stands open and relaxed, warm welcoming posture, occasional open-palm gestures.",
+      "variants": [
+        "A person stands with open palms turned slightly outward, welcoming posture.",
+        "A person stands relaxed with a warm open posture, small friendly gestures."
+      ]
+    },
+    "JK": {
+      "prefix": "A modest, humble man with a quiet unassuming nature.",
+      "base": "A person stands modestly with arms relaxed at sides, humble unassuming posture.",
+      "variants": [
+        "A person stands with arms hanging at the sides, modest posture.",
+        "A person stands quietly with hands at the sides, unassuming posture."
+      ]
+    },
+    "HI": {
+      "prefix": "A shy, timid man who keeps to himself.",
+      "base": "A person stands shyly with arms close to body, slightly withdrawn, submissive.",
+      "variants": [
+        "A person stands with shoulders drawn in, arms close to the body, shy posture.",
+        "A person stands slightly withdrawn, hands near the body, timid posture."
+      ]
+    },
+    "FG": {
+      "prefix": "A reserved, introverted man who observes quietly from a distance.",
+      "base": "A person stands reserved and still, minimal movement, aloof introverted posture.",
+      "variants": [
+        "A person stands still with minimal movement, distant posture.",
+        "A person stands quietly, arms still at the sides, reserved posture."
+      ]
+    },
+    "DE": {
+      "prefix": "A cold, formal man who is precise and emotionally distant.",
+      "base": "A person stands stiff and formal, cold distant posture, deliberate minimal motion.",
+      "variants": [
+        "A person stands rigidly with a formal upright posture, minimal motion.",
+        "A person stands stiffly upright, hands at the sides, formal posture."
+      ]
+    },
+    "BC": {
+      "prefix": "A proud, calculating man with a superior air.",
+      "base": "A person stands proudly with chin raised, superior calculating bearing.",
+      "variants": [
+        "A person stands with chin raised, looking down slightly, proud bearing.",
+        "A person stands upright with a calculating gaze, superior posture."
+      ]
+    }
+  },
+  "modes": {
+    "listening": {
+      "base": "A person is standing still, listening attentively with occasional subtle nods.",
+      "variants": [
+        "A person stands still, listening attentively with tiny nods.",
+        "A person stands quietly, head slightly tilted, absorbed in listening.",
+        "A person listens calmly, hands relaxed, weight settled on one side.",
+        "A person stands with a quiet attentive posture, subtle breathing, minimal movement.",
+        "A person leans almost imperceptibly forward, listening intently."
+      ]
+    },
+    "idle": {
+      "base": "A person is standing still, relaxed, subtle breathing sway.",
+      "variants": [
+        "A person stands relaxed with a slight weight shift, breathing calmly.",
+        "A person is standing, arms relaxed at the sides, small idle movements.",
+        "A person stands still, hands relaxed, gentle breathing."
+      ]
+    },
+    "fallback": {
+      "base": "A person is standing still, relaxed.",
+      "variants": [
+        "A person stands relaxed, arms at the sides."
+      ]
+    },
+    "self": {
+      "prefix": "An ordinary real person with a natural unforced manner.",
+      "base": "A person speaks naturally with relaxed unforced gestures, easy grounded posture.",
+      "variants": [
+        "A person talks with natural easy gestures, standing relaxed and grounded.",
+        "A person speaks calmly with unhurried natural hand movements, comfortable posture.",
+        "A person gestures naturally while talking, relaxed confident stance."
+      ]
+    },
+    "listening_self": {
+      "base": "A calm, reserved person stands very still and listens quietly, almost motionless.",
+      "variants": [
+        "A reserved person stands very still, listening quietly.",
+        "A quiet person listens with minimal movement, hands resting at the sides.",
+        "A calm person stands motionless, absorbed in the speaker words.",
+        "A reserved listener waits in stillness, breathing softly.",
+        "A quiet person stands settled, listening without fidgeting."
+      ]
+    }
+  }
+}
