@@ -85,7 +85,7 @@ Full setup (including checkpoint/encoder download notes and the clone-migration 
 server/    GPU-side streaming service + persona library + ops scripts
 bridge/    TCP→UDP relay + local launcher for the show PC
 unity/     MotionStreamReceiver.cs + SOMA skeleton data (rest pose, bone map)
-docs/      architecture · latency budget · sync patterns · retargeting notes · deployment
+docs/      architecture · sync patterns (incl. the measured latency budget) · retargeting notes · deployment
 ```
 
 ## Citing and licenses
