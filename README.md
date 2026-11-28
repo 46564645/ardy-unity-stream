@@ -119,6 +119,3 @@ docs/
 - LAM Audio2Expression is © its authors — [aigc3d/LAM_Audio2Expression](https://github.com/aigc3d/LAM_Audio2Expression); same deal: weights and their license live there, not here.
 - `unity/motion/soma_rest_pose.json` / `soma_bone_map.json` derive from ARDY checkpoint skeleton definitions, redistributed under the same terms.
 
-## Status
-
-Extracted from a working exhibition installation, November 2026. Documented to portfolio depth and runnable as-is — but it is a reference implementation, not a maintained framework: the interfaces are the ones the installation needed. The one thing deliberately absent is project-specific content — character models, voice clones, exhibition scripts. Bring your own rig; the consistency comes with.
