@@ -1,12 +1,12 @@
 # embodied-human
 
-**One emotional state, three bodies of evidence — a consistency layer for real-time digital humans in Unity, plus the production pipeline that serves it.**
+**A Unity runtime stack for real-time digital humans. Its central mechanism: emotional state is decided once per utterance — as an explicit 8-dimensional vector — and then fanned out to drive TTS prosody, facial expression, and body motion simultaneously. A channel arbitration layer keeps lip-sync, blinking, emotional expressions, and idle motion from overwriting each other at the mesh.**
 
-Digital humans look fake in a way everyone recognizes and few can name. Decompose it and it's almost always the same thing: **the voice sounds amused, the face is neutral, and the body is doing a generic idle** — three weakly-coupled subsystems with three independent opinions (or no opinion) about what emotion is being expressed. Humans read cross-modal inconsistency instantly; it's one of the strongest social signals we're wired to detect.
+The problem this solves is concrete. In a typical pipeline, the TTS engine infers prosody from text alone, the face plays whatever expression a separate heuristic selects, and the body loops canned animation on its own clock. Even when every component is individually state-of-the-art, the composite reads as uncanny — because the components disagree about what emotion is being expressed, or whether any emotion is being expressed at all. Cross-modal agreement is one of the strongest signals human perception uses to judge whether a face belongs to a person; viewers cannot articulate what is wrong, but they detect it within seconds.
 
-This repository implements the alternative: emotion is an **explicit control signal decided once per utterance and fanned out** — the same 8-dimensional vector drives TTS prosody, facial expression, and body language simultaneously, with an arbitration layer that keeps generated, procedural, and hand-authored animation from ever fighting each other.
+This repository implements the alternative architecture end to end: the hidden-JSON protocol that carries emotion out of the LLM reply, the resolver that modulates it by the character's personality, the arbitration layer that merges competing animation writers, and the production services that supply neural lip-sync and generative body motion. The result is not higher-fidelity animation — it is animation whose modalities agree.
 
-Built for *《间隙》 (The Gap)*, a Pepper's Ghost installation where two life-size avatars hold real-time LLM-driven conversations with exhibition audiences — every voice inflection, facial expression, and gesture generated live, synchronized within ±0.3 s, on stage, continuously, for hours.
+Built for *《间隙》 (The Gap)*, a Pepper's Ghost installation in which two life-size avatars hold real-time LLM-driven conversations with exhibition audiences — voice, facial expression, and gesture all generated live, synchronized within ±0.3 s, running continuously on stage for hours.
 
 ## The architecture in one picture
 
@@ -56,14 +56,17 @@ Neural audio→ARKit52 lip-sync with the timing insight that matters more than t
 ### The body layer — `server/` + `bridge/` + `unity/motion/`
 Production-grade real-time text-driven motion streaming on NVIDIA [ARDY](https://github.com/nv-tlabs/ardy): multi-session continuous motion service, persona hot-switching, gesture injection that flushes and replans mid-stream, jitter-buffered muscle-space retargeting onto any Humanoid rig. The full engineering story — measured latency budgets, retargeting minefields, deterministic gesture scheduling — lives in [docs/architecture.md](docs/architecture.md), [docs/sync-patterns.md](docs/sync-patterns.md), and [docs/retargeting-notes.md](docs/retargeting-notes.md).
 
-## Why "consistency" beats "quality"
+## Design principles
 
-Every individual component here has a better-funded competitor somewhere. The reason the composite works is upstream of all of them:
+Four rules govern the stack. They are the actual product here — the code is their implementation, and they hold regardless of which TTS engine, LLM, or motion model you substitute.
 
-1. **One emotion source, ever.** No sentiment analysis of the text, no prosody inference downstream — each would be a new inconsistency generator. If the LLM's read is wrong, fix the prompt.
-2. **Personality is multiplicative.** Gains reshape the LLM's vector before fan-out; they never invent emotion. A reserved character receiving `happy: 0.8` expresses `0.4` — in voice, face *and* body at once.
-3. **Degrade toward neutral, never toward noise.** Every stage can fail independently — no personality file, no lip service, no body sink — and each failure is "that channel goes quiet", never "that channel improvises". A quiet channel is invisible; an improvising one is uncanny.
-4. **Measured, not guessed.** Gesture onset within ±0.3 s of voice onset comes from a decomposed latency budget (0.3 flush + 0.2 network + 0.4 jitter + 0.2 seam), not a magic constant. Same for lip-sync prefetch. The docs publish the numbers including the wrong paths we measured and abandoned.
+**1. Exactly one emotion source.** The LLM states the emotion; nothing downstream may re-infer it. Sentiment analysis of the reply text, prosody inference from the audio, mood detection of any kind — each additional source is a new way for the modalities to disagree. If the LLM's emotional read is wrong, the correct fix is in the prompt, not a compensating guesser downstream.
+
+**2. Personality is a gain stage, not a state machine.** A personality profile multiplies each dimension of the emotion vector before fan-out — it can only reshape what the LLM expressed, never invent emotion the LLM did not express. Concretely: a reserved character receiving `happy: 0.8` expresses `0.4` in voice, face, and body at once. This is what makes two characters delivering the same line read as two different people rather than the same person in two skins.
+
+**3. Every component degrades toward neutral, never toward noise.** Each stage can fail independently — no personality file, no emotion in the LLM output, no lip-sync service, no body-motion server — and each failure mode is "that channel goes quiet," never "that channel improvises." A missing smile is invisible; a wrong one is uncanny. This property is deliberate and was tested in production: the installation kept running through service restarts without a visible failure state.
+
+**4. Timing claims are measured, not tuned by feel.** Gesture onset lands within ±0.3 s of voice onset because the end-to-end latency was decomposed and measured (0.3 s replanning + 0.2 s network + 0.4 s jitter buffer + 0.2 s seam crossfade), then scheduled against the playback clock — not because a constant happened to look right. The same method applies to lip-sync prefetch. [docs/sync-patterns.md](docs/sync-patterns.md) publishes the full budget including the approaches we measured, abandoned, and why.
 
 ## Quickstart
 
